@@ -1,0 +1,5 @@
+stages:
+  download_and_process_dataset:
+    cmd: python download_and_preprocess_dataset.py
+    deps:
+      - download_and_preprocess_dataset.py
