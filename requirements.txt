@@ -1,0 +1,12 @@
+dvc
+loguru
+matplotlib
+mlflow
+pandas
+pip
+python-dotenv
+ruff
+tqdm
+typer
+scikit-learn
+-e .
