@@ -1,5 +1,6 @@
 # Choose your desired base image
 FROM jupyter/pyspark-notebook:latest
+FROM astrocrpublic.azurecr.io/runtime:3.1-3
 
 # name your environment and choose the python version
 ARG conda_env=vscode_pyspark
