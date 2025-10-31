@@ -344,7 +344,7 @@ services:
       context: .
       dockerfile: Dockerfile
     volumes:
-      - ./scripts/spark:/home/jovyan/code
+      - ./scripts/3_spark:/home/jovyan/code
     ports:
       - "8888:8888"
       - "4040:4040"
