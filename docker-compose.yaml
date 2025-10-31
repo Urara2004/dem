@@ -46,7 +46,7 @@ services:
     <<: *airflow-common
     command: api-server
     ports:
-      - "8080:8080"
+      - "8081:8080"
     healthcheck:
       test: [ "CMD", "curl", "--fail", "http://localhost:8080/api/v2/version" ]
       interval: 30s
@@ -263,7 +263,7 @@ services:
               tls:
                 enabled: false
     ports:
-      - 8080:8080
+      - 8083:8080
     depends_on:
       - redpanda-0
   # AirFlow
@@ -322,7 +322,7 @@ services:
       - --pandaproxy-addr internal://0.0.0.0:8082,external://0.0.0.0:18082
       - --advertise-pandaproxy-addr internal://redpanda-0:8082,external://localhost:18082
       - --schema-registry-addr internal://0.0.0.0:8081,external://0.0.0.0:18081
-       - --rpc-addr redpanda-0:33145
+      - --rpc-addr redpanda-0:33145
       - --advertise-rpc-addr redpanda-0:33145
       - --mode dev-container
       - --smp 1
@@ -343,6 +343,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    networks:
+      - redpanda_network
     volumes:
       - ./scripts/spark:/home/jovyan/code
     ports:
