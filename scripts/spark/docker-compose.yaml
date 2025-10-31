@@ -1,0 +1,12 @@
+services:
+  spark:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./scripts/spark:/home/jovyan/code
+    ports:
+      - "8888:8888"
+      - "4040:4040"
+      - "4041:4041"
+    command: start.sh jupyter lab --NotebookApp.token='' --NotebookApp.disable_check_xsrf=true --NotebookApp.allow_origin='*' --NotebookApp.ip='0.0.0.0'
