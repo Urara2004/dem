@@ -5,8 +5,6 @@ import random
 import time
 
 from confluent_kafka import Producer
-from confluent_kafka import avro
-from confluent_kafka.avro import AvroProducer
 
 conf = {
     'bootstrap.servers': 'localhost:19092',
@@ -14,6 +12,9 @@ conf = {
 }
 
 def start_producer():
+    producer = Producer(
+        config=conf
+    )
     return 0
 
 def main():

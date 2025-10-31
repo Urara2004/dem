@@ -1,7 +1,5 @@
 import sys
-from confluent_kafka import Consumer, KafkaError, KafkaException, Producer, avro
-
-from confluent_kafka.avro import AvroConsumer, AvroProducer
+from confluent_kafka import KafkaError, KafkaException, Consumer
 
 conf = {
     'bootstrap.servers': 'localhost:19092',
@@ -10,7 +8,7 @@ conf = {
     'auto.offset.reset': 'earliest'
 }
 
-consumer = AvroConsumer(conf)
+consumer = Consumer(conf)
 running = True
 
 def consume_loop(consumer, topics):
