@@ -9,6 +9,7 @@ confluent-kafka
 dvc
 fastavro
 httpx
+kafka-connect-py
 loguru
 matplotlib
 mlflow

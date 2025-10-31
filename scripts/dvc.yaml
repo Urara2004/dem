@@ -1,5 +1,5 @@
 stages:
   download_and_process_dataset:
-    cmd: python ./mlflow/download_and_preprocess_dataset.py
+    cmd: python ./4_mlflow/download_and_preprocess_dataset.py
     deps:
-      - ./mlflow/download_and_preprocess_dataset.py
+      - ./4_mlflow/download_and_preprocess_dataset.py
