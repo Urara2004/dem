@@ -1,6 +1,5 @@
 # Choose your desired base image
-FROM jupyter/pyspark-notebook:latest
-FROM astrocrpublic.azurecr.io/runtime:3.1-3
+FROM jupyter/pyspark-notebook:latest AS spark_docker
 
 # name your environment and choose the python version
 ARG conda_env=vscode_pyspark
@@ -28,3 +27,26 @@ RUN "${CONDA_DIR}/envs/${conda_env}/bin/pip" install pyspark --no-cache-dir
 
 # if you want this environment to be the default one, uncomment the following line:
 RUN echo "conda activate ${conda_env}" >> "${HOME}/.bashrc"
+
+FROM astrocrpublic.azurecr.io/runtime:3.1-3 AS airflow_docker
+
+FROM python:3.9 AS minio_init
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY init-minio.py .
+CMD ["python", "init-minio.py"]
+
+FROM python:3.9 AS minio_generate
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY generate-and-upload-fake-data.py .
+CMD ["python", "generate-and-upload-fake-data.py"]
+
+FROM python:3.9 AS minio_transform
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY data-transform.py .
+CMD ["python", "data-transform.py"]

@@ -15,18 +15,18 @@ services:
       MINIO_ROOT_PASSWORD: minioadmin
   init-minio:
     build:
-      context: init
+      context: ./init
     depends_on:
       - minio
   generate-data:
     build:
-      context: generate
+      context: ./generate
     depends_on:
       - init-minio
       - minio
   data-transform:
     build:
-      context: transform
+      context: ./transform
     depends_on:
       - generate-data
       - init-minio

@@ -266,6 +266,14 @@ services:
       - 8080:8080
     depends_on:
       - redpanda-0
+  # MinIO
+  data-transform:
+    build:
+      context: ./minio_transform
+    depends_on:
+      - generate-data
+      - init-minio
+      - minio
   # AirFlow
   flower:
     <<: *airflow-common
@@ -285,6 +293,33 @@ services:
       <<: *airflow-common-depends-on
       airflow-init:
         condition: service_completed_successfully
+  # MinIO
+  generate-data:
+    build:
+      context: ./minio_generate
+    depends_on:
+      - init-minio
+      - minio
+  # MinIO
+  init-minio:
+    build:
+      context: ./minio_init
+    depends_on:
+      - minio
+  # MinIO
+  minio:
+    hostname: minio
+    image: 'minio/minio:latest'
+    container_name: minio
+    ports:
+      - "9001:9001"
+      - "9000:9000"
+    command: [ "server", "/data", "--console-address", ":9001" ]
+    volumes:
+      - minio:/data
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
   # AirFlow
   postgres:
     image: postgres:16
@@ -355,3 +390,5 @@ volumes:
   redpanda-0: null
   # AirFlow
   postgres-db-volume:
+  # MinIO
+  minio:
